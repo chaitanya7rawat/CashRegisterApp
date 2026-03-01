@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Toolbar -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:background="@color/teal"
+        app:titleTextColor="@android:color/white"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- Center title -->
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="assignment_2"
+        android:textColor="@android:color/white"
+        android:textStyle="bold"
+        android:textSize="18sp"
+        app:layout_constraintTop_toTopOf="@id/toolbar"
+        app:layout_constraintBottom_toBottomOf="@id/toolbar"
+        app:layout_constraintStart_toStartOf="@id/toolbar"
+        app:layout_constraintEnd_toEndOf="@id/toolbar"/>
+
+    <!-- MANAGE button -->
+    <Button
+        android:id="@+id/btnManager"
+        android:layout_width="100dp"
+        android:layout_height="36dp"
+        android:text="MANAGE"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:textColor="@android:color/white"
+        android:backgroundTint="@color/teal"
+        app:layout_constraintTop_toTopOf="@id/toolbar"
+        app:layout_constraintBottom_toBottomOf="@id/toolbar"
+        app:layout_constraintEnd_toEndOf="@id/toolbar"
+        android:layout_marginEnd="12dp"/>
+
+    <!-- Selected product -->
+    <TextView
+        android:id="@+id/tvSelectedProduct"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textStyle="bold"
+        android:textSize="18sp"
+        android:gravity="center"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="4dp"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- Total label/value (right side, above BUY) -->
+    <TextView
+        android:id="@+id/tvTotalLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Total"
+        android:textColor="#888888"
+        app:layout_constraintBottom_toTopOf="@id/btnBuy"
+        app:layout_constraintEnd_toEndOf="@id/btnBuy"
+        android:layout_marginBottom="6dp"/>
+
+    <TextView
+        android:id="@+id/tvTotal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="0.00"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/tvTotalLabel"
+        app:layout_constraintEnd_toEndOf="@id/btnBuy"/>
+
+    <!-- Keypad (left) -->
+    <TableLayout
+        android:id="@+id/tablePad"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginTop="12dp"
+        app:layout_constraintTop_toBottomOf="@id/tvSelectedProduct"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnBuy">
+
+        <TableRow>
+            <Button android:id="@+id/btn1" style="@style/PadBtnTable" android:text="1"/>
+            <Button android:id="@+id/btn2" style="@style/PadBtnTable" android:text="2"/>
+            <Button android:id="@+id/btn3" style="@style/PadBtnTable" android:text="3"/>
+        </TableRow>
+
+        <TableRow>
+            <Button android:id="@+id/btn4" style="@style/PadBtnTable" android:text="4"/>
+            <Button android:id="@+id/btn5" style="@style/PadBtnTable" android:text="5"/>
+            <Button android:id="@+id/btn6" style="@style/PadBtnTable" android:text="6"/>
+        </TableRow>
+
+        <TableRow>
+            <Button android:id="@+id/btn7" style="@style/PadBtnTable" android:text="7"/>
+            <Button android:id="@+id/btn8" style="@style/PadBtnTable" android:text="8"/>
+            <Button android:id="@+id/btn9" style="@style/PadBtnTable" android:text="9"/>
+        </TableRow>
+
+        <TableRow>
+            <Button android:id="@+id/btnClear" style="@style/PadBtnTableWide" android:text="C"/>
+            <Button android:id="@+id/btn0" style="@style/PadBtnTableWide" android:text="0"/>
+        </TableRow>
+
+    </TableLayout>
+
+    <!-- BUY button -->
+    <Button
+        android:id="@+id/btnBuy"
+        android:layout_width="74dp"
+        android:layout_height="0dp"
+        android:text="BUY"
+        android:textStyle="bold"
+        android:textColor="@android:color/white"
+        android:background="@drawable/btn_buy"
+        app:layout_constraintTop_toTopOf="@id/tablePad"
+        app:layout_constraintBottom_toBottomOf="@id/tablePad"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginEnd="12dp"/>
+
+    <!-- Quantity label -->
+    <TextView
+        android:id="@+id/tvQtyLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Quantity"
+        android:textColor="#888888"
+        android:layout_marginTop="10dp"
+        app:layout_constraintTop_toBottomOf="@id/tablePad"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- Quantity value -->
+    <TextView
+        android:id="@+id/tvQuantity"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="0"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="#888888"
+        android:layout_marginTop="4dp"
+        app:layout_constraintTop_toBottomOf="@id/tvQtyLabel"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+    <!-- Product Type label (always visible like sample) -->
+    <TextView
+        android:id="@+id/tvProductTypeLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Product Type"
+        android:textColor="#888888"
+        android:textSize="14sp"
+        android:layout_marginTop="10dp"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- Selected product name (appears when you tap a product) -->
+    <TextView
+        android:id="@+id/tvSelectedProduct"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textStyle="bold"
+        android:textSize="18sp"
+        android:gravity="center"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="4dp"
+        app:layout_constraintTop_toBottomOf="@id/tvProductTypeLabel"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+    <!-- Product list (BOTTOM, must be selectable) -->
+    <ListView
+        android:id="@+id/listProducts"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:dividerHeight="1dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="8dp"
+        app:layout_constraintTop_toBottomOf="@id/tvQuantity"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
