@@ -27,6 +27,7 @@ public class ProductListAdapter extends ArrayAdapter<Product> {
         }
 
         Product p = getItem(position);
+
         TextView t1 = v.findViewById(android.R.id.text1);
         TextView t2 = v.findViewById(android.R.id.text2);
 

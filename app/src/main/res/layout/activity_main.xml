@@ -45,6 +45,23 @@
         app:layout_constraintEnd_toEndOf="@id/toolbar"
         android:layout_marginEnd="12dp"/>
 
+    <!-- Product Type label -->
+    <TextView
+        android:id="@+id/tvProductTypeLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Product Type"
+        android:textColor="#888888"
+        android:textSize="14sp"
+        android:padding="8dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:background="?attr/selectableItemBackground"
+        android:layout_marginTop="10dp"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
     <!-- Selected product -->
     <TextView
         android:id="@+id/tvSelectedProduct"
@@ -54,22 +71,24 @@
         android:textStyle="bold"
         android:textSize="18sp"
         android:gravity="center"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="6dp"
         android:layout_marginBottom="4dp"
-        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        app:layout_constraintTop_toBottomOf="@id/tvProductTypeLabel"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
 
     <!-- Total label/value (right side, above BUY) -->
+
     <TextView
         android:id="@+id/tvTotalLabel"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginEnd="4dp"
+        android:layout_marginBottom="40dp"
         android:text="Total"
         android:textColor="#888888"
         app:layout_constraintBottom_toTopOf="@id/btnBuy"
-        app:layout_constraintEnd_toEndOf="@id/btnBuy"
-        android:layout_marginBottom="6dp"/>
+        app:layout_constraintEnd_toEndOf="@id/btnBuy" />
 
     <TextView
         android:id="@+id/tvTotal"
@@ -126,7 +145,7 @@
         android:text="BUY"
         android:textStyle="bold"
         android:textColor="@android:color/white"
-        android:background="@drawable/btn_buy"
+        android:backgroundTint="@color/teal"
         app:layout_constraintTop_toTopOf="@id/tablePad"
         app:layout_constraintBottom_toBottomOf="@id/tablePad"
         app:layout_constraintEnd_toEndOf="parent"
@@ -157,34 +176,8 @@
         app:layout_constraintTop_toBottomOf="@id/tvQtyLabel"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
-    <!-- Product Type label (always visible like sample) -->
-    <TextView
-        android:id="@+id/tvProductTypeLabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Product Type"
-        android:textColor="#888888"
-        android:textSize="14sp"
-        android:layout_marginTop="10dp"
-        app:layout_constraintTop_toBottomOf="@id/toolbar"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
 
-    <!-- Selected product name (appears when you tap a product) -->
-    <TextView
-        android:id="@+id/tvSelectedProduct"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text=""
-        android:textStyle="bold"
-        android:textSize="18sp"
-        android:gravity="center"
-        android:layout_marginTop="6dp"
-        android:layout_marginBottom="4dp"
-        app:layout_constraintTop_toBottomOf="@id/tvProductTypeLabel"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
-    <!-- Product list (BOTTOM, must be selectable) -->
+    <!-- Product list -->
     <ListView
         android:id="@+id/listProducts"
         android:layout_width="0dp"

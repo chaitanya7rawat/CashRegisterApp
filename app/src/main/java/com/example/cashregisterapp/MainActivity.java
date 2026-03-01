@@ -9,11 +9,11 @@ import android.widget.Button;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.appcompat.app.AlertDialog;
 
 import com.example.cashregisterapp.data.AppData;
 import com.example.cashregisterapp.model.Product;
 import com.example.cashregisterapp.model.PurchaseHistory;
-import com.example.cashregisterapp.ManagerActivity;
 import com.example.cashregisterapp.ui.ProductListAdapter;
 
 import java.text.SimpleDateFormat;
@@ -28,7 +28,7 @@ public class MainActivity extends AppCompatActivity {
     private Button btnBuy, btnManager;
 
     private Product selectedProduct = null;
-    private String enteredQty = "";
+    private String enteredQty = "0";
 
     private ArrayList<Product> products;
     private ProductListAdapter adapter;
@@ -37,45 +37,76 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        tvSelectedProduct.setText("");
+
         tvSelectedProduct = findViewById(R.id.tvSelectedProduct);
         tvQuantity = findViewById(R.id.tvQuantity);
         tvTotal = findViewById(R.id.tvTotal);
-
         listProducts = findViewById(R.id.listProducts);
         btnBuy = findViewById(R.id.btnBuy);
         btnManager = findViewById(R.id.btnManager);
 
+        // Safety check (prevents crashes if layout-land missing IDs)
+        if (tvSelectedProduct == null || tvQuantity == null || tvTotal == null
+                || listProducts == null || btnBuy == null || btnManager == null) {
+            Toast.makeText(this,
+                    "Missing view IDs in layout. Check layout + layout-land activity_main.xml",
+                    Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
+
+        tvSelectedProduct.setText("");
+        tvQuantity.setText("0");
+        tvTotal.setText("0.00");
+
         products = AppData.get().products;
+        if (products == null) {
+            Toast.makeText(this, "Products not initialized (AppData).", Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
 
         adapter = new ProductListAdapter(this, products);
         listProducts.setAdapter(adapter);
 
+        // Select product from list
         listProducts.setOnItemClickListener((parent, view, position, id) -> {
             selectedProduct = products.get(position);
-            if (tvSelectedProduct != null && selectedProduct != null) {
-                tvSelectedProduct.setText(selectedProduct.getName());
-            }
+            tvSelectedProduct.setText(selectedProduct.getName());
+
+            Toast.makeText(this, "Selected: " + selectedProduct.getName(), Toast.LENGTH_SHORT).show();
+
             updateTotal();
         });
+
         wireKeypad();
 
         btnBuy.setOnClickListener(v -> doBuy());
 
+        // ManagerActivity is in SAME package (root) so no import needed
         btnManager.setOnClickListener(v ->
                 startActivity(new Intent(MainActivity.this, ManagerActivity.class)));
+
+        TextView tvProductTypeLabel = findViewById(R.id.tvProductTypeLabel);
+
+        tvProductTypeLabel.setOnClickListener(v -> showProductPicker());
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        adapter.notifyDataSetChanged();
+
+        products = AppData.get().products;
+
+        if (adapter != null) {
+            adapter.notifyDataSetChanged();
+        }
     }
 
     private void wireKeypad() {
         int[] ids = new int[]{
-                R.id.btn0,R.id.btn1,R.id.btn2,R.id.btn3,R.id.btn4,
-                R.id.btn5,R.id.btn6,R.id.btn7,R.id.btn8,R.id.btn9
+                R.id.btn0, R.id.btn1, R.id.btn2, R.id.btn3, R.id.btn4,
+                R.id.btn5, R.id.btn6, R.id.btn7, R.id.btn8, R.id.btn9
         };
 
         View.OnClickListener numberListener = v -> {
@@ -89,43 +120,49 @@ public class MainActivity extends AppCompatActivity {
             updateTotal();
         };
 
-        for (int id : ids) findViewById(id).setOnClickListener(numberListener);
+        for (int id : ids) {
+            View btn = findViewById(id);
+            if (btn != null) btn.setOnClickListener(numberListener);
+        }
 
-        findViewById(R.id.btnClear).setOnClickListener(v -> {
-            enteredQty = "";
-            tvQuantity.setText("0");
-            tvTotal.setText("0.00");
-        });
+        View clearBtn = findViewById(R.id.btnClear);
+        if (clearBtn != null) {
+            clearBtn.setOnClickListener(v -> {
+                enteredQty = "0";
+                tvQuantity.setText("0");
+                tvTotal.setText("0.00");
+            });
+        }
     }
 
     private void updateTotal() {
-        if (tvTotal == null) return;
-
-        if (selectedProduct == null || enteredQty == null || enteredQty.trim().isEmpty()) {
+        if (selectedProduct == null || enteredQty == null || enteredQty.trim().isEmpty()
+                || enteredQty.equals("0")) {
             tvTotal.setText("0.00");
             return;
         }
-        int qty;
+
         try {
-            qty = Integer.parseInt(enteredQty);
+            int qty = Integer.parseInt(enteredQty);
+            double total = qty * selectedProduct.getPrice();
+            tvTotal.setText(String.format(Locale.US, "%.2f", total));
         } catch (Exception e) {
             tvTotal.setText("0.00");
-            return;
         }
-
-        double total = qty * selectedProduct.getPrice();
-        tvTotal.setText(String.format(Locale.US, "%.2f", total));
     }
+
     private void doBuy() {
-        if (selectedProduct == null || enteredQty == null || enteredQty.trim().isEmpty()) {
+        if (selectedProduct == null || enteredQty == null || enteredQty.trim().isEmpty()
+                || enteredQty.equals("0")) {
             Toast.makeText(this, "All fields are required!", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        int qty = Integer.parseInt(enteredQty);
-
-        if (qty <= 0) {
-            Toast.makeText(this, "Quantity must be > 0", Toast.LENGTH_SHORT).show();
+        int qty;
+        try {
+            qty = Integer.parseInt(enteredQty);
+        } catch (Exception e) {
+            Toast.makeText(this, "Invalid quantity", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -146,18 +183,39 @@ public class MainActivity extends AppCompatActivity {
 
         Toast.makeText(this,
                 "Thank You for your purchase\nYour purchase is " + qty + " " +
-                        selectedProduct.getName() + " for " + String.format(Locale.US,"%.2f", total),
+                        selectedProduct.getName() + " for " + String.format(Locale.US, "%.2f", total),
                 Toast.LENGTH_LONG).show();
 
-        resetUI();
+        // reset
+        selectedProduct = null;
+        enteredQty = "0";
+        tvSelectedProduct.setText("");
+        tvQuantity.setText("0");
+        tvTotal.setText("0.00");
         adapter.notifyDataSetChanged();
     }
 
-    private void resetUI() {
-        selectedProduct = null;
-        enteredQty = "";
-        tvSelectedProduct.setText("");
-        tvQuantity.setText("");
-        tvTotal.setText("0.00");
+    private void showProductPicker() {
+        ArrayList<Product> liveProducts = AppData.get().products;
+
+        if (liveProducts == null || liveProducts.isEmpty()) {
+            Toast.makeText(this, "No products available", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        String[] names = new String[liveProducts.size()];
+        for (int i = 0; i < liveProducts.size(); i++) {
+            names[i] = liveProducts.get(i).getName();
+        }
+
+        new AlertDialog.Builder(this)
+                .setTitle("Select Product Type")
+                .setItems(names, (dialog, which) -> {
+                    selectedProduct = liveProducts.get(which);
+                    tvSelectedProduct.setText(selectedProduct.getName());
+                    updateTotal();
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 }

@@ -22,14 +22,41 @@ public class RestockActivity extends AppCompatActivity {
         spinner = findViewById(R.id.spinnerProducts);
         etQty = findViewById(R.id.etQty);
 
-        ArrayList<String> names = new ArrayList<>();
-        for (Product p : AppData.get().products) names.add(p.getName());
+        ArrayList<Product> list = AppData.get().products;
 
-        ArrayAdapter<String> spAdapter = new ArrayAdapter<>(
-                this, R.layout.item_product_spinner, names
+        // SAFETY: products should never be null
+        if (list == null) {
+            Toast.makeText(this, "Product list not initialized", Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
+
+        // Create default stock ONLY if empty
+        if (list.isEmpty()) {
+            Toast.makeText(this, "No stock found. Creating default products.", Toast.LENGTH_SHORT).show();
+
+            Product p1 = new Product("Pante", 20.44, 10);
+            Product p2 = new Product("Shoes", 10.44, 100);
+            Product p3 = new Product("Hats", 5.90, 30);
+
+            list.add(p1);
+            list.add(p2);
+            list.add(p3);
+        }
+
+        // Fill spinner
+        ArrayList<String> names = new ArrayList<>();
+        for (Product p : list) {
+            names.add(p.getName());
+        }
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                this,
+                R.layout.item_product_spinner,
+                names
         );
-        spAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        spinner.setAdapter(spAdapter);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinner.setAdapter(adapter);
 
         findViewById(R.id.btnOk).setOnClickListener(v -> onOk());
         findViewById(R.id.btnCancel).setOnClickListener(v -> finish());
