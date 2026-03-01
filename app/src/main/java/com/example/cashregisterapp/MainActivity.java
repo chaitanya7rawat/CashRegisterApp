@@ -1,7 +1,5 @@
 package com.example.cashregisterapp;
-
 import androidx.appcompat.app.AppCompatActivity;
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -10,26 +8,21 @@ import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
-
 import com.example.cashregisterapp.data.AppData;
 import com.example.cashregisterapp.model.Product;
 import com.example.cashregisterapp.model.PurchaseHistory;
 import com.example.cashregisterapp.ui.ProductListAdapter;
-
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
-
     private TextView tvSelectedProduct, tvQuantity, tvTotal;
     private ListView listProducts;
     private Button btnBuy, btnManager;
-
     private Product selectedProduct = null;
     private String enteredQty = "0";
-
     private ArrayList<Product> products;
     private ProductListAdapter adapter;
 
@@ -37,7 +30,6 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-
         tvSelectedProduct = findViewById(R.id.tvSelectedProduct);
         tvQuantity = findViewById(R.id.tvQuantity);
         tvTotal = findViewById(R.id.tvTotal);
@@ -45,7 +37,6 @@ public class MainActivity extends AppCompatActivity {
         btnBuy = findViewById(R.id.btnBuy);
         btnManager = findViewById(R.id.btnManager);
 
-        // Safety check (prevents crashes if layout-land missing IDs)
         if (tvSelectedProduct == null || tvQuantity == null || tvTotal == null
                 || listProducts == null || btnBuy == null || btnManager == null) {
             Toast.makeText(this,
@@ -54,7 +45,6 @@ public class MainActivity extends AppCompatActivity {
             finish();
             return;
         }
-
         tvSelectedProduct.setText("");
         tvQuantity.setText("0");
         tvTotal.setText("0.00");
@@ -65,39 +55,28 @@ public class MainActivity extends AppCompatActivity {
             finish();
             return;
         }
-
         adapter = new ProductListAdapter(this, products);
         listProducts.setAdapter(adapter);
 
-        // Select product from list
         listProducts.setOnItemClickListener((parent, view, position, id) -> {
             selectedProduct = products.get(position);
             tvSelectedProduct.setText(selectedProduct.getName());
-
             Toast.makeText(this, "Selected: " + selectedProduct.getName(), Toast.LENGTH_SHORT).show();
-
             updateTotal();
         });
-
         wireKeypad();
 
         btnBuy.setOnClickListener(v -> doBuy());
-
-        // ManagerActivity is in SAME package (root) so no import needed
         btnManager.setOnClickListener(v ->
                 startActivity(new Intent(MainActivity.this, ManagerActivity.class)));
-
         TextView tvProductTypeLabel = findViewById(R.id.tvProductTypeLabel);
-
         tvProductTypeLabel.setOnClickListener(v -> showProductPicker());
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-
         products = AppData.get().products;
-
         if (adapter != null) {
             adapter.notifyDataSetChanged();
         }
@@ -112,10 +91,8 @@ public class MainActivity extends AppCompatActivity {
         View.OnClickListener numberListener = v -> {
             Button b = (Button) v;
             String digit = b.getText().toString();
-
             if (enteredQty.equals("0")) enteredQty = "";
             enteredQty += digit;
-
             tvQuantity.setText(enteredQty);
             updateTotal();
         };
@@ -141,7 +118,6 @@ public class MainActivity extends AppCompatActivity {
             tvTotal.setText("0.00");
             return;
         }
-
         try {
             int qty = Integer.parseInt(enteredQty);
             double total = qty * selectedProduct.getPrice();
@@ -157,7 +133,6 @@ public class MainActivity extends AppCompatActivity {
             Toast.makeText(this, "All fields are required!", Toast.LENGTH_SHORT).show();
             return;
         }
-
         int qty;
         try {
             qty = Integer.parseInt(enteredQty);
@@ -165,18 +140,14 @@ public class MainActivity extends AppCompatActivity {
             Toast.makeText(this, "Invalid quantity", Toast.LENGTH_SHORT).show();
             return;
         }
-
         if (qty > selectedProduct.getQuantity()) {
             Toast.makeText(this, "Not enough quantity in the stock!!!", Toast.LENGTH_SHORT).show();
             return;
         }
-
         double total = qty * selectedProduct.getPrice();
         selectedProduct.setQuantity(selectedProduct.getQuantity() - qty);
-
         String date = new SimpleDateFormat("EEE MMM dd HH:mm:ss z yyyy", Locale.US)
                 .format(new Date());
-
         AppData.get().history.add(new PurchaseHistory(
                 selectedProduct.getName(), qty, total, date
         ));
@@ -186,7 +157,6 @@ public class MainActivity extends AppCompatActivity {
                         selectedProduct.getName() + " for " + String.format(Locale.US, "%.2f", total),
                 Toast.LENGTH_LONG).show();
 
-        // reset
         selectedProduct = null;
         enteredQty = "0";
         tvSelectedProduct.setText("");
@@ -197,17 +167,14 @@ public class MainActivity extends AppCompatActivity {
 
     private void showProductPicker() {
         ArrayList<Product> liveProducts = AppData.get().products;
-
         if (liveProducts == null || liveProducts.isEmpty()) {
             Toast.makeText(this, "No products available", Toast.LENGTH_SHORT).show();
             return;
         }
-
         String[] names = new String[liveProducts.size()];
         for (int i = 0; i < liveProducts.size(); i++) {
             names[i] = liveProducts.get(i).getName();
         }
-
         new AlertDialog.Builder(this)
                 .setTitle("Select Product Type")
                 .setItems(names, (dialog, which) -> {

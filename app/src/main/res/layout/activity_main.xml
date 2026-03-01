@@ -5,7 +5,6 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- Toolbar -->
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="0dp"
@@ -16,7 +15,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
 
-    <!-- Center title -->
     <TextView
         android:id="@+id/tvTitle"
         android:layout_width="wrap_content"
@@ -30,7 +28,6 @@
         app:layout_constraintStart_toStartOf="@id/toolbar"
         app:layout_constraintEnd_toEndOf="@id/toolbar"/>
 
-    <!-- MANAGE button -->
     <Button
         android:id="@+id/btnManager"
         android:layout_width="100dp"
@@ -45,7 +42,6 @@
         app:layout_constraintEnd_toEndOf="@id/toolbar"
         android:layout_marginEnd="12dp"/>
 
-    <!-- Product Type label -->
     <TextView
         android:id="@+id/tvProductTypeLabel"
         android:layout_width="wrap_content"
@@ -62,7 +58,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
 
-    <!-- Selected product -->
     <TextView
         android:id="@+id/tvSelectedProduct"
         android:layout_width="0dp"
@@ -76,8 +71,6 @@
         app:layout_constraintTop_toBottomOf="@id/tvProductTypeLabel"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
-
-    <!-- Total label/value (right side, above BUY) -->
 
     <TextView
         android:id="@+id/tvTotalLabel"
@@ -100,7 +93,6 @@
         app:layout_constraintTop_toBottomOf="@id/tvTotalLabel"
         app:layout_constraintEnd_toEndOf="@id/btnBuy"/>
 
-    <!-- Keypad (left) -->
     <TableLayout
         android:id="@+id/tablePad"
         android:layout_width="0dp"
@@ -137,7 +129,6 @@
 
     </TableLayout>
 
-    <!-- BUY button -->
     <Button
         android:id="@+id/btnBuy"
         android:layout_width="74dp"
@@ -151,7 +142,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginEnd="12dp"/>
 
-    <!-- Quantity label -->
     <TextView
         android:id="@+id/tvQtyLabel"
         android:layout_width="wrap_content"
@@ -163,7 +153,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
 
-    <!-- Quantity value -->
     <TextView
         android:id="@+id/tvQuantity"
         android:layout_width="wrap_content"
@@ -177,7 +166,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
 
-    <!-- Product list -->
     <ListView
         android:id="@+id/listProducts"
         android:layout_width="0dp"
